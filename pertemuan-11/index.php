@@ -4,7 +4,7 @@ require_once("koneksi.php");
 
 // P11: Mengambil data kontak dari basis data menggunakan operasi READ.
 $sql = "SELECT * FROM tbl_kontak_2411520093";
-
+$hasil = mysqli_query($koneksi, $sql);
 
 session_start();
 
