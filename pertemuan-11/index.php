@@ -11,6 +11,13 @@ if (!$hasil) {
 	die("Kueri SELECT gagal dijalankan.");
 }
 
+// P11: Mengambil hasil kueri sebagai larik asosiatif.
+$dataKontak = [];
+while ($baris = mysqli_fetch_assoc($hasil)) {
+	$dataKontak[] = $baris;
+}
+
+
 session_start();
 
 require_once("fungsi.php");
