@@ -1,4 +1,7 @@
 <?php
+require_once("fungsi.php");
+require_once("koneksi.php");
+
 session_start();
 
 require_once("fungsi.php");
