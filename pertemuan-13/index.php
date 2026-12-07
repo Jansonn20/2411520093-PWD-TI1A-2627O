@@ -7,6 +7,59 @@ require_once("koneksi.php"); # P11
 $sql = "SELECT * FROM tbl_kontak_2411520093";
 $hasil = mysqli_query($koneksi, $sql);
 
+// P13: Menerima dan memvalidasi ID record melalui GET.
+$pesanEdit = "";
+$dataEdit = null;
+
+if (isset($_GET["id"])) {
+	// Memastikan parameter ID berupa teks.
+	$idInput = is_string($_GET["id"]) ? trim($_GET["id"]) : "";
+
+	// Memvalidasi ID sebagai bilangan bulat positif.
+	$idValid = filter_var(
+		$idInput,
+		FILTER_VALIDATE_INT,
+		["options" => ["min_range" => 1]]
+	);
+
+	if ($idValid === false) {
+		$pesanEdit = "ID data tidak valid.";
+	} else {
+		// P13: Mengambil satu record berdasarkan ID.
+		$sqlEdit = "SELECT * FROM tbl_kontak_nim WHERE id = ?";
+		$stmtEdit = mysqli_prepare($koneksi, $sqlEdit);
+
+		if (!$stmtEdit) {
+			$pesanEdit = "Kueri pengambilan data gagal disiapkan.";
+		} else {
+			mysqli_stmt_bind_param($stmtEdit, "i", $idValid);
+
+			if (!mysqli_stmt_execute($stmtEdit)) {
+				$pesanEdit = "Kueri pengambilan data gagal dijalankan.";
+			} else {
+				$hasilEdit = mysqli_stmt_get_result($stmtEdit);
+
+				if ($hasilEdit === false) {
+					$pesanEdit = "Hasil pengambilan data gagal dibaca.";
+				} else {
+					$dataEdit = mysqli_fetch_assoc($hasilEdit);
+
+					if ($dataEdit === null) {
+						$pesanEdit = "Data dengan ID tersebut tidak ditemukan.";
+					} else {
+						$pesanEdit = "Data berhasil ditemukan.";
+					}
+
+					mysqli_free_result($hasilEdit);
+				}
+			}
+
+			mysqli_stmt_close($stmtEdit);
+		}
+	}
+}
+
+
 if (!$hasil) {
 	die("Kueri SELECT gagal dijalankan.");
 }
@@ -202,7 +255,7 @@ unset($_SESSION["status_validasi"]);
 unset($_SESSION["old_input"]);
 
 // P6
-$nim = "0344300002";
+$nim = "2411520093";
 $namaMahasiswa = "Cantika Putih";
 $programStudi = "SI";
 $tahunAkademik = "2026/2027";
@@ -451,6 +504,7 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
 					<?php foreach ($dataKontak as $data): ?>
 						<section>
 							<!-- Data kontak ditampilkan di sini. -->
+							<p><a href="index.php?id=<?= bersihkan($data["id"]); ?>#contact">Edit</a></p>
 							<p><strong>ID:</strong> <?= bersihkan($data["id"]); ?></p>
 							<p><strong>Nama:</strong> <?= bersihkan($data["nama"]); ?></p>
 							<p><strong>Email:</strong> <?= bersihkan($data["email"]); ?></p>
