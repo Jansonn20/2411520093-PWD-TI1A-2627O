@@ -24,6 +24,7 @@ session_start();
 require_once("fungsi.php");
 
 // P9: Memproses data formulir dan menyimpannya ke dalam session.
+$errors = [];
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
 	$nama = trim((string) ($_POST["nama"] ?? ""));
 	$email = trim((string) ($_POST["email"] ?? ""));
