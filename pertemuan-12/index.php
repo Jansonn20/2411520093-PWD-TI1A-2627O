@@ -4,7 +4,7 @@ require_once("fungsi.php");
 require_once("koneksi.php"); # P11
 
 // P11
-$sql = "SELECT * FROM tbl_kontak_nim";
+$sql = "SELECT * FROM tbl_kontak_2411520093";
 $hasil = mysqli_query($koneksi, $sql);
 
 if (!$hasil) {
