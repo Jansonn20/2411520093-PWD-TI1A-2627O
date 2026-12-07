@@ -163,16 +163,16 @@ unset($_SESSION["form_errors"]);
 unset($_SESSION["status_validasi"]);
 unset($_SESSION["old_input"]);
 // P6
-$nim = "0344300002";
-$namaMahasiswa = "Cantika Putih";
-$programStudi = "SI";
+$nim = "2411520093";
+$namaMahasiswa = "M JANSON N";
+$programStudi = "TI";
 $tahunAkademik = "2026/2027";
 $semester = 4;
 $ipk = 3.75;
 $statusAktif = true;
 $catatanTambahan = null;
 const NAMA_MATA_KULIAH = "Pemrograman Web Dasar";
-const PROFIL_GITHUB = "satpamal";
+const PROFIL_GITHUB = "Jansonn20";
 $batasSemester = 8;
 $sisaSemester = $batasSemester - $semester;
 $semesterValid = $semester >= 1 && $semester <= $batasSemester;
@@ -281,23 +281,23 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
 				<h3>Teknologi Web yang Dipelajari</h3>
 				<p>
 					Teknologi pertama yang dipelajari:
-										<?= bersihkan($teknologiWeb[0]); ?>
+					<?= bersihkan($teknologiWeb[0]); ?>
 				</p>
 				<p>Daftar teknologi yang dipelajari:</p>
 				<ul>
-										<?php foreach ($teknologiWeb as $teknologi): ?>
+					<?php foreach ($teknologiWeb as $teknologi): ?>
 						<li><?= bersihkan($teknologi); ?></li>
-										<?php endforeach; ?>
+					<?php endforeach; ?>
 				</ul>
 				<h3>Semester (Perulangan while):</h3>
 				<ol>
-										<?php
-										$nomorSemester = 1;
-										while ($nomorSemester <= 3) {
-											echo "<li>Semester " . $nomorSemester . "</li>";
-											$nomorSemester++;
-										}
-										?>
+					<?php
+					$nomorSemester = 1;
+					while ($nomorSemester <= 3) {
+						echo "<li>Semester " . $nomorSemester . "</li>";
+						$nomorSemester++;
+					}
+					?>
 				</ol>
 			</article>
 		</section>
@@ -308,17 +308,17 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
 				<a target="_blank" href="https://github.com/<?= bersihkan(PROFIL_GITHUB); ?>">profil GitHub
 					saya</a>.
 			</p>
-						<?php if (count($errors) > 0): ?>
+			<?php if (count($errors) > 0): ?>
 				<ul class="form-feedback-error">
-										<?php foreach ($errors as $error): ?>
+					<?php foreach ($errors as $error): ?>
 						<li><?= bersihkan($error); ?></li>
-										<?php endforeach; ?>
+					<?php endforeach; ?>
 				</ul>
-						<?php elseif ($statusValidasi !== ""): ?>
+			<?php elseif ($statusValidasi !== ""): ?>
 				<p class="form-feedback-success">
-										<?= bersihkan($statusValidasi); ?>
+					<?= bersihkan($statusValidasi); ?>
 				</p>
-						<?php endif; ?>
+			<?php endif; ?>
 			<form id="contactForm" class="js-contact-form" data-validation="contact" action="index.php" method="post"
 				novalidate>
 				<p class="form-feedback" data-form-feedback aria-live="polite"></p>
@@ -381,9 +381,9 @@ Anda" required><?= htmlspecialchars($oldInput["pesan"] ?? "", ENT_QUOTES, "UTF-8
 			</form>
 			<article id="hasilKontak" class="submission-result" aria-live="polite">
 				<h3>Data Kontak dari Basis Data</h3>
-								<?php if (count($dataKontak) > 0): ?>
+				<?php if (count($dataKontak) > 0): ?>
 					<!-- Perulangan foreach untuk menampilkan data kontak. -->
-										<?php foreach ($dataKontak as $data): ?>
+					<?php foreach ($dataKontak as $data): ?>
 						<section>
 							<!-- Data kontak ditampilkan di sini. -->
 							<p><strong>ID:</strong>
@@ -414,10 +414,10 @@ Anda" required><?= htmlspecialchars($oldInput["pesan"] ?? "", ENT_QUOTES, "UTF-8
 								<?= nl2br(bersihkan($data["pesan"])); ?>
 							</p>
 						</section>
-										<?php endforeach; ?>
-								<?php else: ?>
+					<?php endforeach; ?>
+				<?php else: ?>
 					<p>Belum ada data kontak yang tersimpan.</p>
-								<?php endif; ?>
+				<?php endif; ?>
 			</article>
 		</section>
 	</main>
