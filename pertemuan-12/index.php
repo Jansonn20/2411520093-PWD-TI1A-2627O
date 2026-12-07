@@ -107,6 +107,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 		$errors[] = "Pesan harus diisi dan maksimal 300 karakter.";
 	}
 
+	// Menyiapkan kueri INSERT.
+	$sqlInsert = "INSERT INTO tbl_kontak_nim
+	(nama, email, semester, tanggal, jenis_pesan, minat, prodi, pesan)
+	VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+
 	// Menyimpan semua data formulir ke dalam satu larik asosiatif di session.
 	$_SESSION["form_data"] = [
 		"nama" => $nama,
