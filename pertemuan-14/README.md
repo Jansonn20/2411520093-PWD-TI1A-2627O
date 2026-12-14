@@ -195,3 +195,23 @@ pesan, minat, program studi, dan pesan.
 **Status:** [Selesai/Belum selesai]
 **Catatan kendala:**
 [Tuliskan kendala yang ditemukan atau "Tidak ada".]
+
+## G.2 Penyusunan Kueri UPDATE
+- Nama tabel: `tbl_kontak_nim`
+- Variabel kueri: `$sqlUpdate`
+- Jumlah atribut yang diperbarui: 8
+- Kondisi record: `WHERE id = ?`
+- Penggabungan pilihan minat: `implode(", ", $minatValid)`
+**Hasil pemeriksaan aktual:**
+[Tuliskan hasil pemeriksaan kueri UPDATE dan kesesuaian atributnya dengan struktur tabel.]
+**Status:** [Selesai/Belum selesai]
+
+## G.4 Pengikatan Parameter UPDATE
+- Fungsi: `mysqli_stmt_bind_param()`
+- Statement: `$stmtUpdate`
+- String tipe: `ssisssssi`
+- Jumlah parameter: 9
+- Primary key: `$idUpdate`
+**Hasil pemeriksaan aktual:**
+[Tuliskan hasil pemeriksaan jumlah placeholder, urutan variabel, dan tipe parameter.]
+**Status:** [Selesai/Belum selesai]
