@@ -186,3 +186,25 @@ elemen.]
 **Status pemeriksaan:** Sesuai
 **Catatan kendala:**
 Tidak Ada
+
+## G.4 Pengujian Prefill Radio, Checkbox, dan Select
+**Data pilihan pada record yang diuji:**
+- ID record: 1
+- Jenis pesan: Saran
+- Minat: 
+- Program studi: Sistem Informasi
+**Hasil pemeriksaan formulir edit:**
+| Elemen | Data pada record | Hasil tampilan |
+| -------------------- | ----------------------- | --------------------- |
+| Radio jenis pesan | Sara |  Sesuai |
+| Checkbox HTML | Dipilih | Sesuai |
+| Checkbox CSS | Dipilih | Sesuai |
+| Select program studi | TI | Sesuai |
+**Pemeriksaan formulir tambah:**
+- Radio jenis pesan: Sesuai
+- Checkbox minat:Sesuai
+- Select program studi: Sesuai
+pilihan yang ditampilkan pada formulir edit sesuai dengan sdata record dan apakah mekanisme old input pada formulir tambah tetap berfungsi
+**Status pengujian:** Berhasil
+**Catatan kendala:**
+Tidak Ada
