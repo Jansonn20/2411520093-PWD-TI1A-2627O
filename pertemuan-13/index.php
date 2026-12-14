@@ -26,7 +26,7 @@ if (isset($_GET["id"])) {
 		$pesanEdit = "ID data tidak valid.";
 	} else {
 		// P13: Mengambil satu record berdasarkan ID.
-		$sqlEdit = "SELECT * FROM tbl_kontak_nim WHERE id = ?";
+		$sqlEdit = "SELECT * FROM tbl_kontak_2411520093 WHERE id = ?";
 		$stmtEdit = mysqli_prepare($koneksi, $sqlEdit);
 
 		if (!$stmtEdit) {
@@ -191,7 +191,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 		$minat = implode(", ", $minatValid);
 
 		// Menyiapkan kueri INSERT.
-		$sqlInsert = "INSERT INTO tbl_kontak_nim
+		$sqlInsert = "INSERT INTO tbl_kontak_2411520093
                     (nama, email, semester, tanggal, jenis_pesan, minat, prodi, pesan)
                     VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
 
