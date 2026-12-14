@@ -152,3 +152,17 @@ pada tahap berikutnya.
 **Hasil pemeriksaan aktual:**
 [Tuliskan hasil pemeriksaan kode dan posisi validasi primary key.]
 **Status:** [Selesai/Belum selesai]
+
+## F.1 Pengambilan Data Masukan Formulir
+- Berkas: `index.php`
+- Sumber data: `$_POST`
+- Data teks: nama, email, semester, tanggal, jenis pesan, program studi, dan pesan.
+- Data checkbox: `minat`
+- Pemeriksaan tipe data: `is_string()` dan `is_array()`
+- Pembatasan pilihan checkbox: `HTML` dan `CSS`
+- Penghapusan pilihan ganda: `array_unique()`
+**Hasil pemeriksaan aktual:**
+[Tuliskan hasil pemeriksaan kode pengambilan data formulir.]
+**Status:** [Selesai/Belum selesai]
+**Catatan kendala:**
+[Tuliskan kendala yang ditemukan atau "Tidak ada".]
