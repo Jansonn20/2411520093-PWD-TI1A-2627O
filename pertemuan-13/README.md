@@ -208,3 +208,23 @@ pilihan yang ditampilkan pada formulir edit sesuai dengan sdata record dan apaka
 **Status pengujian:** Berhasil
 **Catatan kendala:**
 Tidak Ada
+
+## G.5 Pengujian Mode Formulir Tambah dan Edit
+### 1. Mode Tambah
+- Tombol Kirim: Ditampilkan
+- Tombol Batal: Ditampilkan
+- Validasi JavaScript: Berfungsi
+### 2. Mode Edit
+- Data awal formulir: Sesuai
+- Tombol Kirim: Ditampilkan
+- Tombol Batal: Ditampilkan
+- Keterangan penyimpanan perubahan P14: Ditampilkan
+- Pengiriman formulir edit: Dicegah
+**Catatan hasil pengujian:**
+ formulir tambah tetapn erfungsi dan formulir edit hanya digunakan untuk menampilkan data awal
+**Batas implementasi P13:**
+Formulir edit belum memiliki mekanisme penyimpanan perubahan. Operasi UPDATE akan dikembangkan
+pada P14.
+**Status pengujian:** Berhasil
+**Catatan kendala:**
+Tidak Ada
