@@ -156,12 +156,10 @@ berupa angka 1 sampai 14.";
 
 	if (count($errors) > 0) {
 		// Menyimpan pesan kesalahan dan input lama ke session.
-		$_SESSION["form_errors"] = $errors;
-		$_SESSION["old_input"] = $oldInput;
-		unset($_SESSION["status_validasi"]);
-
 	} elseif ($aksiForm === "update") {
-		$sqlCek = "SELECT id FROM tbl_kontak_2411520093 WHERE id = ?";
+		// Proses UPDATE dikembangkan pada bagian G.
+// Memastikan primary key valid benar-benar menunjuk record yang ada.
+		$sqlCek = "SELECT id FROM tbl_kontak_nim WHERE id = ?";
 		$stmtCek = mysqli_prepare($koneksi, $sqlCek);
 		$recordAda = false;
 		if ($stmtCek) {
@@ -174,14 +172,13 @@ berupa angka 1 sampai 14.";
 			}
 			mysqli_stmt_close($stmtCek);
 		}
-
 		if (!$recordAda) {
 			$_SESSION["form_errors"] = ["Data yang akan diubah tidak ditemukan atau tidak dapat diperiksa."];
 			$_SESSION["old_input"] = $oldInput;
 		} else {
 			$minat = implode(", ", $minatValid);
-			$sqlUpdate = "UPDATE tbl_kontak_nim SET nama = ?, email = ?, semester = ?, tanggal = ?, jenis_pesan =
-			?, minat = ?, prodi = ?, pesan = ? WHERE id = ?";
+			$sqlUpdate = "UPDATE tbl_kontak_nim SET nama = ?, email = ?, semester = ?, tanggal = ?, jenis_pesan
+= ?, minat = ?, prodi = ?, pesan = ? WHERE id = ?";
 			$stmtUpdate = mysqli_prepare($koneksi, $sqlUpdate);
 			if ($stmtUpdate) {
 				mysqli_stmt_bind_param(
@@ -205,6 +202,9 @@ berupa angka 1 sampai 14.";
 					$_SESSION["old_input"] = $oldInput;
 				}
 				mysqli_stmt_close($stmtUpdate);
+			} else {
+				$_SESSION["form_errors"] = ["Kueri UPDATE gagal disiapkan."];
+				$_SESSION["old_input"] = $oldInput;
 			}
 		}
 
