@@ -43,13 +43,11 @@ if (isset($_GET["id"])) {
 					$pesanEdit = "Hasil pengambilan data gagal dibaca.";
 				} else {
 					$dataEdit = mysqli_fetch_assoc($hasilEdit);
-
 					if ($dataEdit === null) {
 						$pesanEdit = "Data dengan ID tersebut tidak ditemukan.";
 					} else {
 						$pesanEdit = "Data berhasil ditemukan.";
 					}
-
 					mysqli_free_result($hasilEdit);
 				}
 			}
@@ -70,26 +68,6 @@ while ($baris = mysqli_fetch_assoc($hasil)) {
 	$dataKontak[] = $baris;
 }
 
-// P13: Menerima dan memvalidasi ID record melalui GET.
-$pesanEdit = "";
-$dataEdit = null;
-if (isset($_GET["id"])) {
-	// Memastikan parameter ID berupa teks.
-	$idInput = is_string($_GET["id"]) ? trim($_GET["id"]) : "";
-
-	// Memvalidasi ID sebagai bilangan bulat positif.
-	$idValid = filter_var(
-		$idInput,
-		FILTER_VALIDATE_INT,
-		["options" => ["min_range" => 1]]
-	);
-
-	if ($idValid === false) {
-		$pesanEdit = "ID data tidak valid.";
-	} else {
-		// Proses pengambilan satu record berdasarkan ID.
-	}
-}
 
 // P12: Mengambil dan memvalidasi data formulir.
 $errors = [];
