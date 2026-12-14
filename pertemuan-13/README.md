@@ -143,3 +143,46 @@ formulir edit dapat menggunakan data record hasil SELECT sebagai nilai awal.
 **Status pemeriksaan:** [Sesuai/Belum sesuai]
 **Catatan kendala:**
 Tidak Ada
+
+## G. 2 Pengolahan Data Minat untuk Checkbox
+**Kode pengolahan:**
+```php
+$minatForm = $recordDitemukan
+? array_map("trim", explode(",", $dataEdit["minat"]))
+: ($oldInput["minat"] ?? []);
+```
+**Hasil pemeriksaan kode:**
+- Sumber data mode edit: `$dataEdit["minat"]`
+- Pemisah data: koma (`,`)
+- Fungsi pemisah teks: `explode()`
+- Fungsi penghapus spasi: `array_map("trim", ...)`
+- Sumber data mode tambah: `$oldInput["minat"]`
+**Contoh perubahan data:**
+Data teks: `HTML, CSS`
+Hasil larik: `["HTML", "CSS"]`
+**Catatan hasil pemeriksaan:**
+checkbox akan diperiksa setelah penerapan kode pada G.6
+**Status pemeriksaan:** Sesuai
+Tidak Ada
+
+## G.3 Penerapan Nilai Awal pada Input dan Textarea
+**Elemen formulir yang diperbarui:**
+| Elemen | Sumber nilai | Pengamanan keluaran |
+| -------- | ------------------------ | ------------------- |
+| Nama | `$nilaiForm["nama"]` | `bersihkan()` |
+| Email | `$nilaiForm["email"]` | `bersihkan()` |
+| Semester | `$nilaiForm["semester"]` | `bersihkan()` |
+| Tanggal | `$ nilaiForm["tanggal"]` | `bersihkan()` |
+| Pesan | `$nilaiForm["pesan"]` | `bersihkan()` |
+**Hasil pemeriksaan kode:**
+- Input nama: Sesuai
+- Input email: Sesuai
+- Input semester: Sesuai
+- Input tanggal: Sesuai
+- Textarea pesan: Sesuai
+**Catatan hasil pemeriksaan:**
+[Tuliskan hasil pemeriksaan aktual terhadap penggunaan `$nilaiForm` dan `bersihkan()` pada kelima
+elemen.]
+**Status pemeriksaan:** Sesuai
+**Catatan kendala:**
+Tidak Ada
