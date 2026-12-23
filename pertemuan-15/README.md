@@ -27,3 +27,15 @@ CRUD.
 - Fokus pengembangan: Penghapusan data melalui POST dan integrasi CRUD pada satu tabel.
 - Status: Ruang lingkup pengembangan telah dipahami.
 - Perubahan kode: Belum dilakukan pada tahap ini.
+
+## B.1 Pemeriksaan Artefak P14
+- Direktori sumber: `pertemuan - 14/`
+- Status aplikasi: [Dapat dijalankan/Tidak dapat dijalankan]
+- Fitur READ: [Data berhasil ditampilkan/Tidak berhasil ditampilkan]
+- Fitur CREATE: berhasil
+- Fitur UPDATE: Berhasil
+- Fitur DELETE: Belum tersedia pada baseline P14.
+**Catatan hasil pemeriksaan:**
+[Tuliskan hasil pemeriksaan aktual aplikasi P14.]
+**Status pemeriksaan:** Berhasil
+**Catatan kendala:** Tidak ada
